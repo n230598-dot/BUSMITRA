@@ -1,10 +1,103 @@
-<html>
+<!DOCTYPE html>
 <head>
-    <title>BUSMITRA</title>
-    <link rel="stylesheet" href="BS.css">
+    <title> BUSMITRA</title>
+    <style>
+        .hero{
+            width:100%;
+            height:200px;
+            background-image:url("f2.jpeg");
+            background-position:center;
+            background-size:cover;
+        }
+        .logo{
+            color:tomato;
+            float:left;
+            padding-left:20px;
+            font-size:50px;
+            padding-top:5px;
+        }
+        .content{
+            text-align:center;
+            font-size:10px;
+            padding-top:50px;
+        }
+        .form1{
+            margin: 0;
+            padding:0;
+            form{
+                display:flex;
+                width:550px;
+                height:250px;
+                background:rgb(151, 40, 40);
+                border-radius:16px;
+                border:1px solid black;
+                h2{
+                    display:flex;
+                    text-align:center;
+                    font-size:10px;
+                    letter-spacing:1px;
+
+                }
+
+            }
+
+
+        }
+        
+
+
+    </style>
+
 </head>
 <body>
-    <h1>BUSMITRA</h1>
-    <p>Your trusted bus service provider for seamless travel experiences.</p>
-</body>
-</html>
+    <section class ="hero">
+
+        <div class ="navibar">
+            <div class="logo">
+                <h1 class="logo"> BUSMITRA </h1>
+            </div>
+            <div class="content">
+                    <h2>Travel Smart, Travel Easy with BUSMITRA</h2>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="form1">
+            <form>
+                <h2> Search Your bus</h2><br>
+                <div class="from"> 
+                    <label for="from"> from </label>
+                    <select id="from" name="from" >
+                        <option value="">select city</option>
+                        <optiom value="vizianagram"> Vizianagaram</option>
+                        <optiom value="rajam"> Rajam</option>
+                    </select>
+                </div>
+                <div class="to">
+                    <label for="to"> to </label>
+                    <select id="to" name="to">
+                        <option value="">select city</option>
+                        <optiom value="vizianagram"> Vizianagaram</option>
+                        <optiom value="rajam"> Rajam</option>\
+                    </select>
+                </div>
+                <div class="date">
+                    <lable for="date">Journey date</label>
+                    <input type="date" id="date" name="date">
+                </div>
+                <button class="btn" type="search"><a href="#">Search Buses</a></button>
+            </form>
+        </div>
+    </div>
+    <div class="menu">
+        <ul>
+            <li> <a href="#">HOME</li>
+            <li> <a href="#">BOOKINGS</li>
+            <li> <a href="#">HELP</li>
+            <li> <a href="#">ACCOUNT</li>
+        </ul>
+    </div>
+            
+                        
+
+                    
