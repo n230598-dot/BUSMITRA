@@ -3,29 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BUSMITRA helps you discover bus routes and plan comfortable journeys.">
+  <meta name="description" content="BUSMITRA helps you discover and plan comfortable bus journeys.">
   <title>BUSMITRA | Your Journey, Our Priority</title>
-  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/61/61231.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- CDN resource 1: Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CDN resource 2: Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- CDN resource 3: Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Internal CSS demonstration required by Lab Task 2 */
+    .lab-note { border-left: 3px solid var(--accent); padding-left: 12px; }
+  </style>
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="BUSMITRA home">
-        <span class="brand-mark">B</span><span>BUS<span class="brand-accent">MITRA</span><small>YOUR JOURNEY, OUR PRIORITY</small></span>
+        <span class="brand-mark"><i class="fa-solid fa-bus"></i></span>
+        <span>BUS<span class="brand-accent">MITRA</span><small>TRAVEL WITH TRUST</small></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
       <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#buses">Bus Types</a>
-        <a href="#pricing">Pricing</a><a href="#find-us">Find Us</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#routes">Routes</a>
+        <a href="#media">Explore</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <span class="cart-pill" id="cartCount">Bookings (0)</span>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark theme">☾</button>
+        <span class="cart-pill" aria-live="polite"><i class="fa-solid fa-ticket"></i> Saved <b id="cartCount">0</b></span>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark theme"><i class="fa-solid fa-moon"></i></button>
       </div>
     </nav>
   </header>
@@ -33,96 +53,180 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <span class="eyebrow">TRAVEL SMART • TRAVEL SAFE</span>
-          <p class="greeting" id="greeting">Welcome to BUSMITRA</p>
-          <h1>Every journey<br><span>begins with trust.</span></h1>
-          <p class="hero-description">Find the right bus for your next trip. Explore government and private bus services in one simple place.</p>
-          <div class="hero-buttons">
-            <a class="btn btn-primary" href="#buses">Explore Bus Services <span>→</span></a>
-            <a class="btn btn-outline" href="#contact">Plan your trip</a>
-          </div>
-          <div class="hero-stats"><div><strong>Easy</strong><small>Route discovery</small></div><div><strong>Clear</strong><small>Fare information</small></div><div><strong>Helpful</strong><small>Travel support</small></div></div>
-        </div>
-        <div class="booking-card">
-          <span class="booking-tag">PLAN YOUR JOURNEY</span>
-          <h2>Where would you like to go?</h2>
-          <form id="searchForm" class="search-form">
-            <label>From<input id="fromCity" type="text" placeholder="e.g. Vizianagaram" required></label>
-            <label>To<input id="toCity" type="text" placeholder="e.g. Visakhapatnam" required></label>
-            <label>Journey date<input id="journeyDate" type="date" required></label>
-            <button class="btn btn-primary full-btn" type="submit">Search Buses <span>→</span></button>
-          </form>
-          <p class="small-note">Demo search only. No real ticket or payment is created.</p>
-        </div>
+      <div class="container hero-content animate__animated animate__fadeInUp">
+        <p class="eyebrow"><i class="fa-solid fa-route"></i> YOUR JOURNEY, OUR PRIORITY</p>
+        <h1>Every journey<br><span>starts with trust.</span></h1>
+        <p class="hero-copy" id="greeting">Discover a better way to travel by bus.</p>
+        <p class="hero-subcopy">Compare travel options, explore routes and plan your next trip with BUSMITRA.</p>
+        <a class="btn btn-primary" href="#routes">Explore routes <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <div class="hero-bottom container"><span>✦ Government & private bus information</span><span>Designed for smoother travel</span></div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="container two-column">
-        <div>
-          <span class="eyebrow">WHO WE ARE</span><h2 class="section-title">Travel made simpler<br>with <span>BUSMITRA.</span></h2>
-          <p class="muted">BUSMITRA is a student-designed bus discovery platform concept. It brings government and private bus service information together so travellers can explore options and plan their journeys with confidence.</p>
-          <a class="text-link" href="#buses">Explore our services →</a>
-        </div>
-        <div class="about-panel">
-          <h3>Why choose BUSMITRA?</h3>
-          <ul class="check-list"><li>Simple and user-friendly design</li><li>Government and private bus categories</li><li>Clear sample fare information</li><li>Helpful enquiry and travel support</li></ul>
-          <h3 class="how-title">How it works</h3>
-          <ol class="steps"><li><b>01</b> Enter your route</li><li><b>02</b> Explore bus services</li><li><b>03</b> Send an enquiry</li></ol>
-        </div>
+      <div class="hero-bottom container">
+        <span><i class="fa-solid fa-shield-heart"></i> Travel with confidence</span>
+        <span><i class="fa-solid fa-headset"></i> Helpful travel support</span>
+        <span><i class="fa-solid fa-clock"></i> Plan at your pace</span>
       </div>
     </section>
 
-    <section class="section bus-section" id="buses">
+    <section class="booking-wrap container" aria-label="Demo bus search">
+      <div class="booking-heading">
+        <div><span class="section-kicker">PLAN YOUR TRIP</span><h2>Where would you like to go?</h2></div>
+        <span class="demo-tag">DEMO SEARCH</span>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <label class="booking-field"><span><i class="fa-solid fa-location-dot"></i> From</span>
+          <input id="fromCity" list="cities" placeholder="Departure city" required>
+        </label>
+        <button class="swap-btn" type="button" id="swapCities" aria-label="Swap cities"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+        <label class="booking-field"><span><i class="fa-solid fa-map-pin"></i> To</span>
+          <input id="toCity" list="cities" placeholder="Destination city" required>
+        </label>
+        <datalist id="cities">
+          <option value="Visakhapatnam"><option value="Vizianagaram"><option value="Vijayawada">
+          <option value="Hyderabad"><option value="Rajahmundry"><option value="Srikakulam">
+          <option value="Tirupati"><option value="Bengaluru"><option value="Chennai">
+        </datalist>
+        <label class="booking-field"><span><i class="fa-regular fa-calendar"></i> Journey date</span>
+          <input id="journeyDate" type="date" required>
+        </label>
+        <button class="btn btn-primary search-btn" type="submit">Search buses <i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+      <p class="form-message" id="bookingMessage" aria-live="polite">This is a student demo. It does not connect to live bus inventory or accept payments.</p>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <span class="section-kicker">WHO WE ARE</span>
+        <h2>Making every mile<br><span>feel simpler.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85" alt="Passenger bus travelling on a road">
+          <div class="image-caption"><strong>BUSMITRA</strong><span>One platform. Many journeys.</span></div>
+        </div>
+        <div class="about-copy">
+          <h3>A smarter way to plan your bus journey.</h3>
+          <p>BUSMITRA is a student-created bus travel booking concept designed to bring route discovery and travel information together in one easy-to-use place. Our goal is to make trip planning clear, convenient and approachable.</p>
+          <h4>Why choose BUSMITRA?</h4>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-circle-check"></i> Simple and user-friendly experience</li>
+            <li><i class="fa-solid fa-circle-check"></i> Explore government and private travel options</li>
+            <li><i class="fa-solid fa-circle-check"></i> Clear journey-planning information</li>
+            <li><i class="fa-solid fa-circle-check"></i> Designed with mobile users in mind</li>
+          </ul>
+          <h4>How it works</h4>
+          <ol class="steps-list"><li>Choose your departure and destination.</li><li>Select a journey date and explore options.</li><li>Review the details before making a booking.</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="services">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR RIDE</span><h2 class="section-title">Explore bus <span>services</span></h2></div><p class="muted">Select a service to add it to your demo booking list.</p></div>
-        <div class="filter-row" id="filterRow"><button class="filter-btn active" data-filter="All">All</button><button class="filter-btn" data-filter="Government">Government</button><button class="filter-btn" data-filter="Private">Private</button></div>
-        <div class="bus-grid" id="busGrid" aria-live="polite"></div>
-        <p class="cart-message" id="cartMessage" aria-live="polite">Choose a bus service to get started.</p>
+        <div class="section-heading centered">
+          <span class="section-kicker">WHAT WE OFFER</span>
+          <h2>Travel options for <span>every plan.</span></h2>
+          <p>Explore the services featured in our BUSMITRA concept.</p>
+        </div>
+        <div class="service-grid" id="serviceGrid"></div>
       </div>
     </section>
 
-    <section class="section pricing-section" id="pricing">
+    <section class="section container" id="routes">
+      <div class="section-heading split-heading">
+        <div><span class="section-kicker">POPULAR JOURNEYS</span><h2>Routes to <span>explore.</span></h2></div>
+        <p>Sample routes for demonstration only. Availability, timings and fares are not live.</p>
+      </div>
+      <div class="route-grid" id="routeGrid"></div>
+      <p class="inline-status" id="routeStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="section pricing-section">
       <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">SAMPLE FARE GUIDE</span><h2 class="section-title">Simple fare <span>overview</span></h2></div><p class="muted">Illustrative prices for the lab demonstration, not live fares.</p></div>
-        <div class="table-wrap"><table><caption>BUSMITRA sample service fare guide</caption><thead><tr><th>Service type</th><th>Comfort</th><th>Sample fare</th><th>Best for</th></tr></thead><tbody>
-          <tr><td>Ordinary</td><td>Basic seating</td><td>₹80 onwards</td><td>Short journeys</td></tr>
-          <tr><td>Express</td><td>Standard seating</td><td>₹120 onwards</td><td>Intercity travel</td></tr>
-          <tr><td>AC Seater</td><td>Air-conditioned</td><td>₹250 onwards</td><td>Comfort travel</td></tr>
-          <tr><td>AC Sleeper</td><td>Berth facility</td><td>₹450 onwards</td><td>Overnight trips</td></tr>
-        </tbody></table></div>
+        <div class="section-heading centered">
+          <span class="section-kicker">SAMPLE PRICING</span>
+          <h2>Simple sample <span>fare guide.</span></h2>
+          <p>Illustrative prices only; actual fares depend on operator and journey.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Example journey fare categories</caption>
+            <thead><tr><th>Travel category</th><th>Example journey</th><th>Sample fare</th></tr></thead>
+            <tbody>
+              <tr><td>Short distance</td><td>Vizianagaram – Visakhapatnam</td><td>₹100 – ₹250</td></tr>
+              <tr><td>Medium distance</td><td>Visakhapatnam – Rajahmundry</td><td>₹250 – ₹500</td></tr>
+              <tr><td>Long distance</td><td>Vijayawada – Hyderabad</td><td>₹500 – ₹1,000</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="section find-section" id="find-us">
-      <div class="container find-grid">
-        <div><span class="eyebrow">TRAVEL STARTS HERE</span><h2 class="section-title">Connecting places,<br><span>bringing people closer.</span></h2><p class="muted">BUSMITRA is an online concept, so you can explore the demo from anywhere. Use the map to view Andhra Pradesh.</p><p class="location-line">📍 Andhra Pradesh, India</p></div>
-        <div class="map-frame"><iframe title="Map of Andhra Pradesh, India" src="https://www.openstreetmap.org/export/embed.html?bbox=80.0%2C12.5%2C84.8%2C19.2&layer=mapnik" loading="lazy"></iframe></div>
+    <section class="section container" id="media">
+      <div class="section-heading">
+        <span class="section-kicker">TRAVEL INSPIRATION</span>
+        <h2>Take a look <span>around.</span></h2>
+        <p>Multimedia section for the Web Technologies Lab Task 2.</p>
+      </div>
+      <div class="media-grid">
+        <article class="media-card">
+          <div class="media-title"><i class="fa-solid fa-circle-play"></i><h3>Travel video</h3></div>
+          <video controls preload="metadata" poster="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80">
+            <source src="videos\p3.mp4" type="video/mp4">
+            Your browser does not support the video element. Add your own video at videos/bus-intro.mp4.
+          </video>
+          <p class="media-note">Add a royalty-free or self-created travel clip to the videos folder.</p>
+        </article>
+        
+      </div>
+      <div class="map-card">
+        <div><span class="section-kicker">FIND US</span><h3>Explore Andhra Pradesh</h3><p>Map embed for the BUSMITRA travel concept.</p></div>
+        <div class="map-frame"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=83.15%2C17.65%2C83.35%2C17.85&layer=mapnik&marker=17.7231%2C83.3012" title="Map showing Visakhapatnam, Andhra Pradesh" loading="lazy"></iframe></div>
+      </div>
+      <div class="music-panel">
+        <div class="music-icon"><i class="fa-solid fa-music"></i></div>
+        <div><h3>Journey soundtrack</h3><p>Optional background music. Playback starts only when you press the button.</p></div>
+        <audio id="backgroundMusic" loop>
+          <source src="audio\f2.mp3" type="audio/mpeg">
+          Your browser does not support audio. Add a music file at audio/bus-music.mp3.
+        </audio>
+        <button class="btn btn-outline" id="musicButton" type="button"><i class="fa-solid fa-play"></i> Music On</button>
       </div>
     </section>
 
     <section class="section contact-section" id="contact">
       <div class="container contact-grid">
-        <div><span class="eyebrow">WE'RE HERE TO HELP</span><h2 class="section-title">Let's plan your<br><span>next journey.</span></h2><p class="muted">Have a route or service question? Send a message using the demo enquiry form.</p><div class="contact-details"><p>✉ <a href="mailto:hello@busmitra.example">hello@busmitra.example</a></p><p>🌐 <a href="https://github.com/" target="_blank" rel="noopener" class="external-link">GitHub</a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="external-link">Instagram</a> · <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="external-link">LinkedIn</a></p></div></div>
+        <div class="contact-copy">
+          <span class="section-kicker">LET'S CONNECT</span>
+          <h2>Have a journey<br>in <span>mind?</span></h2>
+          <p>Send us a message for this student project demo. We would love to hear your feedback.</p>
+          <a class="contact-link" href="mailto:hello@busmitra.example"><i class="fa-regular fa-envelope"></i> hello@busmitra.example</a>
+          <div class="social-links">
+            <a href="https://www.instagram.com/" class="external-link" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="https://www.linkedin.com/" class="external-link" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/" class="external-link" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
         <form class="contact-form" id="contactForm" novalidate>
           <h3>Send an enquiry</h3>
-          <label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name">
+          <label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
           <small class="error" id="nameError"></small>
-          <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com">
+          <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
           <small class="error" id="emailError"></small>
-          <label for="message">Your message</label><textarea id="message" name="message" rows="4" placeholder="Tell us how we can help..."></textarea>
+          <label for="message">Your message</label><textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
           <small class="error" id="messageError"></small>
-          <button class="btn btn-primary full-btn" type="submit">Submit Enquiry →</button>
-          <p id="formSuccess" class="success-message" aria-live="polite"></p>
+          <button class="btn btn-primary" type="submit">Send message <i class="fa-solid fa-paper-plane"></i></button>
+          <p class="form-message" id="contactMessage" aria-live="polite">Demo form only: no information is sent to a server.</p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">B</span><span>BUS<span class="brand-accent">MITRA</span><small>YOUR JOURNEY, OUR PRIORITY</small></span></a><p>Making every journey easier, one route at a time.</p><p>© <span id="year"></span> BUSMITRA. Student project demonstration.</p><a href="#top" class="back-link">Back to top ↑</a></div></footer>
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark"><i class="fa-solid fa-bus"></i></span><span>BUS<span class="brand-accent">MITRA</span><small>TRAVEL WITH TRUST</small></span></a>
+      <p>Plan better. Travel happier. <span id="footerYear"></span> BUSMITRA. Student project demonstration.</p>
+      <a class="back-top" href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <button class="floating-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 </body>
 </html>
